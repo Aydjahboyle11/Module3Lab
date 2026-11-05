@@ -1,0 +1,216 @@
+mysql> source Module9_setup.sql;
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 1 row affected (0.01 sec)
+
+Database changed
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> USE circuit_break;
+Database changed
+mysql> SHOW TABLES;
++-------------------------+
+| Tables_in_circuit_break |
++-------------------------+
+| Player                  |
++-------------------------+
+1 row in set (0.00 sec)
+
+mysql> CREATE USER 'broadcast_crew'@'localhost' IDENTIFIED BY 'ITEC1465database';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE USER 'tournament_admin'@'localhost' IDENTIFIED BY 'ITEC1465database';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE USER 'volunteer_helper'@'localhost' IDENTIFIED BY 'ITEC1465database';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> GRANT ALL PRIVILEGES ON circuit_break.* TO 'broadcast_crew'@'localhost';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SELECT User, Host FROM mysql.user WHERE User IN ('broadcast_crew', 'tournament_admin', 'volunteer_helper');
++------------------+-----------+
+| User             | Host      |
++------------------+-----------+
+| broadcast_crew   | localhost |
+| tournament_admin | localhost |
+| volunteer_helper | localhost |
++------------------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> SHOW GRANTS FOR 'broadcast_crew'@'localhost';
++---------------------------------------------------------------------------+
+| Grants for broadcast_crew@localhost                                       |
++---------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `broadcast_crew`@`localhost`                        |
+| GRANT ALL PRIVILEGES ON `circuit_break`.* TO `broadcast_crew`@`localhost` |
++---------------------------------------------------------------------------+
+2 rows in set (0.00 sec)
+
+mysql> SHOW GRANTS FOR 'tournament_admin'@'localhost';
++------------------------------------------------------+
+| Grants for tournament_admin@localhost                |
++------------------------------------------------------+
+| GRANT USAGE ON *.* TO `tournament_admin`@`localhost` |
++------------------------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> SHOW GRANTS FOR 'volunteer_helper'@'localhost';
++------------------------------------------------------+
+| Grants for volunteer_helper@localhost                |
++------------------------------------------------------+
+| GRANT USAGE ON *.* TO `volunteer_helper`@`localhost` |
++------------------------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'broadcast_crew'@'localhost';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> GRANT SELECT ON circuit_break.* TO 'broadcast_crew'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SHOW GRANTS FOR 'broadcast_crew'@'localhost';
++-------------------------------------------------------------------+
+| Grants for broadcast_crew@localhost                               |
++-------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `broadcast_crew`@`localhost`                |
+| GRANT SELECT ON `circuit_break`.* TO `broadcast_crew`@`localhost` |
++-------------------------------------------------------------------+
+2 rows in set (0.00 sec)
+
+mysql> ALTER USER 'volunteer_helper'@'localhost' PASSWORD EXPIRE;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> mysql -u tournament_admin -p circuit_break
+    -> ITEC1465database
+    -> tee mod9testing.log;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'mysql -u tournament_admin -p circuit_break
+ITEC1465database
+tee mod9testing.log' at line 1
+mysql> mysql -u tournament_admin -p circuit_break
+    -> ITEC1465database
+    -> tee mod9testing.log;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'mysql -u tournament_admin -p circuit_break
+ITEC1465database
+tee mod9testing.log' at line 1
+mysql> ^C
+mysql> exit
+mysql> source Module9_setup.sql;
+Query OK, 1 row affected (0.02 sec)
+
+Query OK, 1 row affected (0.01 sec)
+
+Database changed
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 3 rows affected (0.00 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> USE circuit_break;
+Database changed
+mysql> SHOW TABLES;
++-------------------------+
+| Tables_in_circuit_break |
++-------------------------+
+| Player                  |
++-------------------------+
+1 row in set (0.00 sec)
+
+mysql> CREATE USER 'broadcast_crew'@'localhost' IDENTIFIED BY 'ITEC1465database';
+ERROR 1396 (HY000): Operation CREATE USER failed for 'broadcast_crew'@'localhost'
+mysql> CREATE USER 'tournament_admin'@'localhost' IDENTIFIED BY 'ITEC1465database';
+ERROR 1396 (HY000): Operation CREATE USER failed for 'tournament_admin'@'localhost'
+mysql> CREATE USER 'volunteer_helper'@'localhost' IDENTIFIED BY 'ITEC1465database';
+ERROR 1396 (HY000): Operation CREATE USER failed for 'volunteer_helper'@'localhost'
+mysql> source Module9_setup.sql;
+Query OK, 1 row affected (0.03 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Database changed
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> USE circuit_break;
+Database changed
+mysql> SHOW TABLES;
++-------------------------+
+| Tables_in_circuit_break |
++-------------------------+
+| Player                  |
++-------------------------+
+1 row in set (0.00 sec)
+
+mysql> CREATE USER 'broadcast_crew'@'localhost' IDENTIFIED BY 'ITEC1465database';
+ERROR 1396 (HY000): Operation CREATE USER failed for 'broadcast_crew'@'localhost'
+mysql> CREATE USER 'tournament_admin'@'localhost' IDENTIFIED BY 'ITEC1465database';
+ERROR 1396 (HY000): Operation CREATE USER failed for 'tournament_admin'@'localhost'
+mysql> CREATE USER 'volunteer_helper'@'localhost' IDENTIFIED BY 'ITEC1465database';
+ERROR 1396 (HY000): Operation CREATE USER failed for 'volunteer_helper'@'localhost'
+mysql> DROP USER IF EXISTS 'broadcast_crew'@'localhost';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> DROP USER IF EXISTS 'tournament_admin'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> DROP USER IF EXISTS 'volunteer_helper'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE USER 'broadcast_crew'@'localhost' IDENTIFIED BY 'ITEC1465database';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE USER 'tournament_admin'@'localhost' IDENTIFIED BY 'ITEC1465database';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> CREATE USER 'volunteer_helper'@'localhost' IDENTIFIED BY 'ITEC1465database';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> GRANT ALL PRIVILEGES ON circuit_break.* TO 'broadcast_crew'@'localhost';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> GRANT SELECT, INSERT, UPDATE, DELETE ON circuit_break.* TO 'tournament_admin'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> GRANT SELECT ON circuit_break.* TO 'volunteer_helper'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SELECT User, Host FROM mysql.user WHERE User IN ('broadcast_crew', 'tournament_admin', 'volunteer_helper');
++------------------+-----------+
+| User             | Host      |
++------------------+-----------+
+| broadcast_crew   | localhost |
+| tournament_admin | localhost |
+| volunteer_helper | localhost |
++------------------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'broadcast_crew'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> GRANT SELECT ON circuit_break.* TO 'broadcast_crew'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SHOW GRANTS FOR 'broadcast_crew'@'localhost';
++-------------------------------------------------------------------+
+| Grants for broadcast_crew@localhost                               |
++-------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `broadcast_crew`@`localhost`                |
+| GRANT SELECT ON `circuit_break`.* TO `broadcast_crew`@`localhost` |
++-------------------------------------------------------------------+
+2 rows in set (0.00 sec)
+
+mysql> ALTER USER 'volunteer_helper'@'localhost' PASSWORD EXPIRE;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> exit
