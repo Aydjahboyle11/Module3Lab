@@ -1,0 +1,91 @@
+mysql> USE CollegeCourseRegistration;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+mysql> SHOW TABLES;
++-------------------------------------+
+| Tables_in_CollegeCourseRegistration |
++-------------------------------------+
+| Courses                             |
+| Departments                         |
+| Enrollments                         |
+| Instructors                         |
+| Students                            |
++-------------------------------------+
+5 rows in set (0.01 sec)
+
+mysql> SELECT * FROM Students;
++-----------+--------------+-------------+------------------+
+| StudentID | StudentFirst | StudentLast | StudentEmail     |
++-----------+--------------+-------------+------------------+
+|         1 | Alex         | Williams    | alex@email.com   |
+|         2 | Taylor       | Davis       | taylor@email.com |
+|         3 | Jordan       | Miller      | jordan@email.com |
+|         4 | Morgan       | Wilson      | morgan@email.com |
++-----------+--------------+-------------+------------------+
+4 rows in set (0.00 sec)
+
+mysql> 
+mysql> SELECT
+    ->     Courses.CourseName,
+    ->     Courses.Credits,
+    ->     Departments.DepartmentName,
+    ->     Instructors.InstructorFirst,
+    ->     Instructors.InstructorLast
+    -> FROM Courses
+    -> JOIN Departments ON Courses.DepartmentID = Departments.DepartmentID
+    -> JOIN Instructors ON Courses.InstructorID = Instructors.InstructorID;
++-----------------------------+---------+------------------+-----------------+----------------+
+| CourseName                  | Credits | DepartmentName   | InstructorFirst | InstructorLast |
++-----------------------------+---------+------------------+-----------------+----------------+
+| Introduction to Programming |       3 | Computer Science | Mary            | Johnson        |
+| Database Management         |       4 | Computer Science | Mary            | Johnson        |
+| College Algebra             |       3 | Mathematics      | James           | Smith          |
+| Business Management         |       3 | Business         | Sarah           | Brown          |
++-----------------------------+---------+------------------+-----------------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> 
+mysql> SELECT
+    ->     Students.StudentFirst,
+    ->     Students.StudentLast,
+    ->     Courses.CourseName,
+    ->     Enrollments.EnrollmentDate,
+    ->     Enrollments.Grade
+    -> FROM Enrollments
+    -> JOIN Students ON Enrollments.StudentID = Students.StudentID
+    -> JOIN Courses ON Enrollments.CourseID = Courses.CourseID;
++--------------+-------------+-----------------------------+----------------+-------+
+| StudentFirst | StudentLast | CourseName                  | EnrollmentDate | Grade |
++--------------+-------------+-----------------------------+----------------+-------+
+| Alex         | Williams    | Introduction to Programming | 2026-12-01     | A     |
+| Alex         | Williams    | Database Management         | 2026-12-01     | B     |
+| Taylor       | Davis       | Database Management         | 2026-12-02     | A     |
+| Jordan       | Miller      | College Algebra             | 2026-12-02     | B     |
+| Morgan       | Wilson      | Business Management         | 2026-12-03     | A     |
++--------------+-------------+-----------------------------+----------------+-------+
+5 rows in set (0.00 sec)
+
+mysql> 
+mysql> CALL GetCoursesByDepartment(1);
++----------+-----------------------------+---------+--------------+
+| CourseID | CourseName                  | Credits | DepartmentID |
++----------+-----------------------------+---------+--------------+
+|        1 | Introduction to Programming |       3 |            1 |
+|        2 | Database Management         |       4 |            1 |
++----------+-----------------------------+---------+--------------+
+2 rows in set (0.01 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> 
+mysql> SELECT GetStudentEnrollmentCount(1);
++------------------------------+
+| GetStudentEnrollmentCount(1) |
++------------------------------+
+|                            2 |
++------------------------------+
+1 row in set (0.00 sec)
+
+mysql> notee;

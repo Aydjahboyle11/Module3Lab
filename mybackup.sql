@@ -1,6 +1,6 @@
 -- MySQL dump 10.13  Distrib 8.0.46, for Linux (x86_64)
 --
--- Host: localhost    Database: nebula_books
+-- Host: localhost    Database: fitness_studio
 -- ------------------------------------------------------
 -- Server version	8.0.46-0ubuntu0.24.04.4
 
@@ -16,30 +16,55 @@
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 --
--- Table structure for table `Book`
+-- Table structure for table `Class`
 --
 
-DROP TABLE IF EXISTS `Book`;
+DROP TABLE IF EXISTS `Class`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `Book` (
-  `BookID` int NOT NULL AUTO_INCREMENT,
-  `Title` varchar(150) DEFAULT NULL,
-  `Author` varchar(100) DEFAULT NULL,
-  `YearPublished` int DEFAULT NULL,
-  `Price` decimal(6,2) DEFAULT NULL,
-  PRIMARY KEY (`BookID`)
+CREATE TABLE `Class` (
+  `ClassID` int NOT NULL AUTO_INCREMENT,
+  `ClassName` varchar(100) DEFAULT NULL,
+  `Instructor` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`ClassID`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `Book`
+-- Dumping data for table `Class`
 --
 
-LOCK TABLES `Book` WRITE;
-/*!40000 ALTER TABLE `Book` DISABLE KEYS */;
-INSERT INTO `Book` VALUES (1,'Dune','Frank Herbert',1965,12.99),(2,'I, Robot','Isaac Asimov',1950,10.99),(3,'Neuromancer','William Gibson',1984,11.99);
-/*!40000 ALTER TABLE `Book` ENABLE KEYS */;
+LOCK TABLES `Class` WRITE;
+/*!40000 ALTER TABLE `Class` DISABLE KEYS */;
+INSERT INTO `Class` VALUES (1,'Yoga Flow','Coach Reyes'),(2,'Power Cycling','Coach Whitfield'),(3,'Strength Circuit','Coach Nguyen');
+/*!40000 ALTER TABLE `Class` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `Member`
+--
+
+DROP TABLE IF EXISTS `Member`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `Member` (
+  `MemberID` int NOT NULL AUTO_INCREMENT,
+  `FirstName` varchar(50) DEFAULT NULL,
+  `LastName` varchar(50) DEFAULT NULL,
+  `JoinDate` date DEFAULT NULL,
+  `ClassesAttended` int DEFAULT NULL,
+  PRIMARY KEY (`MemberID`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `Member`
+--
+
+LOCK TABLES `Member` WRITE;
+/*!40000 ALTER TABLE `Member` DISABLE KEYS */;
+INSERT INTO `Member` VALUES (1,'Kayla','Ortiz','2023-01-15',32),(2,'Dana','Petrov','2024-06-01',8),(3,'Miguel','Alvarez','2025-03-10',2);
+/*!40000 ALTER TABLE `Member` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
@@ -51,4 +76,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-10-22 23:15:43
+-- Dump completed on 2026-12-03 23:16:42
